@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "VsyGlq0UDGCWoGwhXK5Ll"
+uri = "file://MediSlot_HospitalSystem.tar.gz"
+type = "unspecified"
+title = "MediSlot — Hospital Appointment Management System"
