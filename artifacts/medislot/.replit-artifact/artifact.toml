@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "MediSlot — Hospital Management"
+version = "1.0.0"
+id = "artifacts/medislot"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25509
+
+[services.development]
+run = "pnpm --filter @workspace/medislot run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/medislot", "run", "build" ]
+publicDir = "artifacts/medislot/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25509"
+BASE_PATH = "/"
