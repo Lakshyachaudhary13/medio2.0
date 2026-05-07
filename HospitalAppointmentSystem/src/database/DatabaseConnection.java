@@ -71,6 +71,8 @@ public class DatabaseConnection {
             return c != null && !c.isClosed();
         } catch (DatabaseException e) {
             return false;
+        } catch (java.sql.SQLException e) {
+            return false;
         }
     }
 }
