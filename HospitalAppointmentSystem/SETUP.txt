@@ -1,0 +1,135 @@
+============================================================
+  MediSlot — Hospital Appointment Management System
+  QUICK SETUP GUIDE
+============================================================
+
+REQUIREMENTS
+------------
+1. Java JDK 17 or newer
+   → Download: https://adoptium.net/
+   → After install, verify: open CMD and type: java -version
+
+2. MySQL 8.x (or XAMPP which includes MySQL)
+   → MySQL: https://dev.mysql.com/downloads/installer/
+   → XAMPP (easier): https://www.apachefriends.org/
+   → After install, start MySQL service
+
+3. MySQL Connector JAR (JDBC Driver)
+   → Download from:
+     https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.3.0/mysql-connector-j-8.3.0.jar
+   → Rename it to: mysql-connector-j.jar
+   → Place it in the lib\ folder of this project
+
+============================================================
+STEP-BY-STEP SETUP
+============================================================
+
+STEP 1: IMPORT THE DATABASE
+-----------------------------
+Open MySQL Workbench (or phpMyAdmin if using XAMPP):
+  - Click File > Open SQL Script
+  - Select: database.sql  (in this folder)
+  - Click Run / Execute
+
+OR using the command line:
+  mysql -u root -p < database.sql
+
+This creates the 'hospital_management_system' database
+with all tables and 10 sample doctors.
+
+STEP 2: CONFIGURE YOUR DATABASE PASSWORD
+------------------------------------------
+Open this file in Notepad:
+  src\database\DatabaseConnection.java
+
+Find these lines (around line 12-16):
+  private static final String USERNAME = "root";
+  private static final String PASSWORD = "";
+
+Change PASSWORD to your MySQL root password.
+If you installed XAMPP with default settings, leave it blank.
+If you set a password during MySQL install, enter it here.
+
+Save the file.
+
+STEP 3: ADD THE JDBC DRIVER
+-----------------------------
+Place mysql-connector-j.jar in the lib\ folder.
+The folder should look like:
+  lib\
+    mysql-connector-j.jar
+
+STEP 4: COMPILE (only needed if you changed DatabaseConnection.java)
+--------------------------------------------------------------------
+Windows: Double-click compile.bat
+         OR open CMD here and run: compile.bat
+
+Linux/Mac: Open terminal here and run:
+           chmod +x compile.sh && ./compile.sh
+
+NOTE: If you did NOT change DatabaseConnection.java,
+      skip this step — the 'out' folder already has
+      pre-compiled class files ready to run.
+
+STEP 5: RUN THE APPLICATION
+-----------------------------
+Windows: Double-click run.bat
+         OR open CMD here and run: run.bat
+
+Linux/Mac: ./run.sh
+
+============================================================
+DEFAULT LOGIN CREDENTIALS
+============================================================
+
+ADMIN:
+  Username : admin
+  Password : Admin@123
+
+DOCTOR (example accounts):
+  Email    : rajesh.kumar@medislot.com
+  Password : Doc@3210
+
+  Email    : priya.sharma@medislot.com
+  Password : Doc@5678
+
+PATIENT:
+  → Click "Register" on the login screen to create an account
+
+============================================================
+TROUBLESHOOTING
+============================================================
+
+Problem: "java is not recognized"
+Fix: Install Java JDK from https://adoptium.net/
+     Then restart your CMD window
+
+Problem: "Cannot connect to database"
+Fix: - Make sure MySQL is running (check Task Manager or XAMPP panel)
+     - Check your password in DatabaseConnection.java
+     - Make sure you ran database.sql to create the database
+
+Problem: "ClassNotFoundException: com.mysql.cj.jdbc.Driver"
+Fix: The mysql-connector-j.jar is missing from the lib\ folder
+     Download it from the link in REQUIREMENTS above
+
+Problem: Screen appears blank / grey window
+Fix: Update Java to version 17 or newer
+
+============================================================
+PROJECT STRUCTURE
+============================================================
+
+MediSlot/
+  src/            Java source code
+  out/            Compiled .class files (ready to run)
+  lib/            Put mysql-connector-j.jar here
+  database.sql    Run this in MySQL first
+  compile.bat     Recompile (Windows)
+  run.bat         Launch the app (Windows)
+  compile.sh      Recompile (Linux/Mac)
+  run.sh          Launch the app (Linux/Mac)
+  README.md       Full documentation
+  VIVA_QUESTIONS.md  22 Q&A for your presentation
+
+============================================================
